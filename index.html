@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-PRO: Подготовка к ЕГЭ по информатике</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+   <!-- В начало body добавим шапку с профилем -->
+<header class="top-nav">
+    <div class="logo">ЕГЭ ИНФО ПРО</div>
+    <div id="user-profile-header" class="user-block" onclick="toggleAuthModal()">
+        <span id="header-user-name">Войти</span>
+        <div class="avatar-mini">?</div>
+    </div>
+</header>
+
+<div class="main-layout">
+    <aside class="sidebar">
+        <!-- Блок прогресса в личном кабинете -->
+        <div class="user-stats" id="user-stats" style="display: none;">
+            <h4>Мой прогресс</h4>
+            <div class="stat-item">Решено: <span id="solved-count">0</span></div>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+        </div>
+        <hr>
+        <h3>Задания</h3>
+        <div class="task-grid" id="sidebar-tasks"></div>
+    </aside>
+    
+    <main class="content">
+        <div class="filter-bar">
+            <button class="diff-btn active" data-level="all">Все</button>
+            <button class="diff-btn" data-level="easy">Базовый</button>
+            <button class="diff-btn" data-level="medium">Повышенный</button>
+            <button class="diff-btn" data-level="hard">Сложный</button>
+        </div>
+        <h2 id="current-task-title">Выберите задание</h2>
+        <div id="tasks-container"></div>
+    </main>
+</div>
+
+<!-- Модальное окно входа -->
+<div id="auth-modal" class="modal">
+    <div class="modal-content">
+        <h3>Вход в личный кабинет</h3>
+        <input type="text" id="login-input" placeholder="Введите ваше имя">
+        <button onclick="login()" class="solve-btn">Войти</button>
+        <button onclick="toggleAuthModal()" class="close-btn">Отмена</button>
+    </div>
+</div>
+</body>
+</html>
